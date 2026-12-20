@@ -13,6 +13,8 @@
 
 Desarrollado bajo la modalidad **Spec-Driven Development (SDD)** con todas las especificaciones funcionales, de arquitectura, contratos REST/WebSocket y pruebas automatizadas en [`/specs`](./specs) y [`/qa`](./qa).
 
+![Pantalla de Inicio TV — Dilo con Dibujos](docs/screenshots/01-inicio-tv.png)
+
 ---
 
 ## ✨ Características Principales
@@ -29,6 +31,46 @@ Desarrollado bajo la modalidad **Spec-Driven Development (SDD)** con todas las e
 - **🎨 Banco de 200 Palabras en SQLite**: **8 categorías × 25 palabras** populares en español (incluyendo **Cine** y **Fútbol**), sin repeticiones dentro de la misma partida.
 - **🔊 Efectos de Sonido Festivos**: sintetizados con **Web Audio API** (cero archivos externos) y configurables (`ON/OFF`) desde Ajustes.
 - **🐳 Dockerizado y Listo para AWS**: backend bajo contexto **`/sayItWithDrawings`** en puerto **`8083`**, frontend en **Nginx Alpine** con proxy REST + WebSocket, persistencia SQLite en volumen Docker y detección automática de URL pública para los códigos QR.
+
+---
+
+## 📸 Pantallas de la Aplicación
+
+### 1. Panel de Configuración (persistido en SQLite)
+Configura el tiempo por turno (`15s`–`180s`, default `60s`), el máximo de rondas (`1`–`20`, default `5`), los nombres de ambos equipos y los efectos de sonido (`ON`/`OFF`).
+
+![Panel de Configuración](docs/screenshots/02-configuracion.png)
+
+### 2. Lobby TV con Código QR Único y Equipos en Vivo
+Un solo código QR y código de sala para que todos se conecten desde sus celulares y aparezcan al instante en **Equipo Sol** o **Equipo Ola**.
+
+![Lobby TV con código QR y equipos](docs/screenshots/03-lobby-tv-qr.png)
+
+### 3. Tablero Principal TV en Vivo (Scoreboard + Lienzo + QR de Reconexión)
+Muestra los trazos en tiempo real sin revelar la palabra secreta, marcador por equipo, temporizador sincronizado, QR siempre visible para reingresar y botón de **Menú de inicio**.
+
+![Tablero Principal TV en vivo](docs/screenshots/04-tablero-tv.png)
+
+### 4. Experiencia Móvil (Registro / Reconexión y Caballete del Dibujante)
+
+<table>
+  <tr>
+    <th width="50%">📱 Registro y Reconexión Rápida</th>
+    <th width="50%">🎨 Caballete Táctil del Dibujante</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/05-registro-movil.png" alt="Pantalla móvil de registro y selección de equipo" width="320" />
+      <br />
+      <em>Permite unirse eligiendo nombre y equipo o retomar con un toque una sesión activa si el jugador salió por error.</em>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/06-caballete-dibujante-movil.png" alt="Pantalla móvil del dibujante con caballete de madera y paleta" width="320" />
+      <br />
+      <em>Caballete de madera sin scroll (<code>100dvh</code>), palabra secreta privada, 8 gotas de pintura, pinceles y botón <strong>¡Adivinaron! (+1 punto)</strong> activo solo mientras queda tiempo.</em>
+    </td>
+  </tr>
+</table>
 
 ---
 
