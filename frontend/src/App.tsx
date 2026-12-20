@@ -6,7 +6,7 @@ import { PlayerGamePage } from './pages/mobile/PlayerGamePage';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/sayItWithDrawings">
       {/* Global SVG Filters for genuine hand-painted brushstroke borders */}
       <svg
         aria-hidden="true"

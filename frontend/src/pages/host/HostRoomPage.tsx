@@ -264,7 +264,10 @@ export function HostRoomPage() {
       (isLocalBrowser ? networkInfo?.suggestedJoinBaseUrl : window.location.origin) ||
       window.location.origin;
     const normalizedBase = preferred.replace(/\/+$/, '');
-    return `${normalizedBase}/join/${roomCode}`;
+    const baseWithContext = normalizedBase.endsWith('/sayItWithDrawings')
+      ? normalizedBase
+      : `${normalizedBase}/sayItWithDrawings`;
+    return `${baseWithContext}/join/${roomCode}`;
   }, [customBaseUrl, snapshot?.settings.customBaseUrl, networkInfo, roomCode]);
 
   const runHostRestAction = async (fn: (token: string) => Promise<GameSnapshot | void>) => {

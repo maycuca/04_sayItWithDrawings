@@ -1,0 +1,24 @@
+services:
+  say-it-with-drawings:
+    image: say-it-with-drawings:latest
+    container_name: say-it-with-drawings
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      SERVER_PORT: 8083
+      SERVER_SERVLET_CONTEXT_PATH: /sayItWithDrawings
+      APP_DB_PATH: /app/data/dilo-con-dibujos.db
+      JAVA_OPTS: "-Xms64m -Xmx224m -XX:+UseSerialGC"
+    ports:
+      - "127.0.0.1:8083:8083"
+    volumes:
+      - say_it_with_drawings_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8083/sayItWithDrawings/api/settings"]
+      interval: 20s
+      timeout: 5s
+      start_period: 25s
+      retries: 5
+
+volumes:
+  say_it_with_drawings_data:
