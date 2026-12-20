@@ -1,0 +1,12 @@
+.tools/
+backend/target/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+frontend/node_modules/
+frontend/dist/
+qa/node_modules/
+qa/test-results/
+qa/playwright-report/
+.DS_Store
+*.log

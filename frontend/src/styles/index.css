@@ -1,0 +1,498 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FAF4E8;
+  --color-ink: #1E1B4B;
+  --color-coral: #FF5A5F;
+  --color-magenta: #FF3D7F;
+
+  --color-sol: #FF8A00;
+  --color-sol-soft: #FFF0D6;
+  --color-sol-dark: #B85800;
+
+  --color-ola: #00B4D8;
+  --color-ola-soft: #DFF8FF;
+  --color-ola-dark: #006B84;
+
+  --color-wood-light: #E2A96C;
+  --color-wood-mid: #C68344;
+  --color-wood-dark: #8B4F20;
+
+  --color-success: #22C55E;
+  --color-urgent: #EF4444;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Hand-painted brushstroke cards, borders & buttons */
+.sticker-card {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid transparent;
+  border-radius: 26px 14px 28px 16px / 16px 26px 14px 28px;
+  box-shadow: 0 6px 0 rgba(30, 27, 75, 0.92), 3px 10px 18px rgba(139, 79, 32, 0.12);
+}
+
+.sticker-card::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  border: 4px solid var(--brush-color, #1E1B4B);
+  border-radius: inherit;
+  filter: url(#brush-edge);
+  z-index: 20;
+}
+
+.sticker-card-sm {
+  position: relative;
+  background: #ffffff;
+  border: 2.5px solid transparent;
+  border-radius: 20px 11px 22px 12px / 12px 20px 11px 22px;
+  box-shadow: 0 4px 0 rgba(30, 27, 75, 0.9);
+}
+
+.sticker-card-sm::after {
+  content: "";
+  position: absolute;
+  inset: -3.5px;
+  pointer-events: none;
+  border: 3.5px solid var(--brush-color, #1E1B4B);
+  border-radius: inherit;
+  filter: url(#brush-edge-sm);
+  z-index: 20;
+}
+
+/* Reusable hand-painted brushstroke outline for any card, badge, input or frame */
+.brush-outline {
+  position: relative;
+  border-color: transparent !important;
+  border-radius: 22px 12px 24px 14px / 14px 22px 12px 24px;
+}
+
+.brush-outline::after {
+  content: "";
+  position: absolute;
+  inset: -3.5px;
+  pointer-events: none;
+  border: 4px solid var(--brush-color, #1E1B4B);
+  border-radius: inherit;
+  filter: url(#brush-edge);
+  z-index: 20;
+}
+
+.brush-outline-sm {
+  position: relative;
+  border-color: transparent !important;
+  border-radius: 18px 9px 19px 10px / 10px 18px 9px 19px;
+}
+
+.brush-outline-sm::after {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  pointer-events: none;
+  border: 3px solid var(--brush-color, #1E1B4B);
+  border-radius: inherit;
+  filter: url(#brush-edge-sm);
+  z-index: 20;
+}
+
+.brush-outline-round {
+  position: relative;
+  border-color: transparent !important;
+}
+
+.brush-outline-round::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border: 3.5px solid var(--brush-color, #1E1B4B);
+  border-radius: 9999px;
+  filter: url(#brush-edge-sm);
+  z-index: 20;
+}
+
+/* Hand-painted brushstroke button style */
+.sticker-btn {
+  position: relative;
+  overflow: visible;
+  border: 3px solid transparent;
+  border-radius: 255px 18px 225px 20px / 22px 225px 20px 255px !important;
+  box-shadow:
+    0 5px 0 rgba(30, 27, 75, 0.92),
+    3px 8px 0 rgba(30, 27, 75, 0.14),
+    inset 0 3px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 0 rgba(30, 27, 75, 0.14);
+  transition:
+    transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 150ms ease,
+    filter 150ms ease;
+}
+
+.sticker-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      -8deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.28) 0%, transparent 55%);
+  opacity: 0.9;
+}
+
+.sticker-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 4px solid var(--brush-color, #1E1B4B);
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#brush-edge);
+  z-index: 20;
+}
+
+.sticker-btn:hover:not(:disabled) {
+  transform: translateY(-3px) rotate(-0.8deg) scale(1.02);
+  box-shadow:
+    0 8px 0 rgba(30, 27, 75, 0.92),
+    4px 12px 0 rgba(30, 27, 75, 0.16),
+    inset 0 3px 0 rgba(255, 255, 255, 0.42);
+}
+
+.sticker-btn:active:not(:disabled) {
+  transform: translateY(3px) rotate(0.4deg) scale(0.99);
+  box-shadow: 0 2px 0 rgba(30, 27, 75, 0.92);
+}
+
+.sticker-btn:disabled {
+  box-shadow: 0 2px 0 #94A3B8;
+  --brush-color: #94A3B8;
+}
+
+.sticker-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Warm cotton watercolor paper + artistic paint splatter studio background */
+.festive-bg {
+  background-color: #FAF4E8;
+  background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(255, 138, 0, 0.16) 0%, transparent 32%),
+    radial-gradient(ellipse at 90% 12%, rgba(0, 180, 216, 0.17) 0%, transparent 34%),
+    radial-gradient(ellipse at 12% 88%, rgba(255, 61, 127, 0.14) 0%, transparent 30%),
+    radial-gradient(ellipse at 88% 85%, rgba(250, 204, 21, 0.18) 0%, transparent 32%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 79, 32, 0.025) 0px,
+      rgba(139, 79, 32, 0.025) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(139, 79, 32, 0.025) 0px,
+      rgba(139, 79, 32, 0.025) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+/* Wooden painter's easel textures with brushed borders */
+.easel-wood {
+  background: linear-gradient(90deg, #B5743C 0%, #DFAA6F 32%, #C98648 68%, #9B5C29 100%);
+  border: 2.5px solid #1E1B4B;
+}
+
+.easel-wood-h {
+  position: relative;
+  background: linear-gradient(180deg, #E8B87E 0%, #CA8749 52%, #9C5E2A 100%);
+  border: 2.5px solid transparent;
+  box-shadow: 0 4px 0 rgba(30, 27, 75, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.easel-wood-h::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border: 3px solid #1E1B4B;
+  border-radius: inherit;
+  filter: url(#brush-edge-sm);
+}
+
+.easel-palette-tray {
+  position: relative;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.22) 0, transparent 42%),
+    linear-gradient(180deg, #E7B982 0%, #CE8E50 62%, #A6652E 100%);
+  border: 2.5px solid transparent;
+  border-radius: 22px 12px 24px 14px / 14px 22px 12px 24px;
+  box-shadow: 0 4px 0 rgba(30, 27, 75, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+}
+
+.easel-palette-tray::after {
+  content: "";
+  position: absolute;
+  inset: -3.5px;
+  pointer-events: none;
+  border: 3.5px solid #1E1B4B;
+  border-radius: inherit;
+  filter: url(#brush-edge);
+  z-index: 20;
+}
+
+/* Stretched cotton artist canvas edge with hand-painted brushstroke frame */
+.artist-canvas-frame {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 3px solid transparent;
+  border-radius: 18px 10px 20px 12px / 12px 18px 10px 20px;
+  box-shadow:
+    inset 0 0 0 3px #F4EAD8,
+    0 5px 0 rgba(30, 27, 75, 0.28),
+    0 10px 22px rgba(139, 79, 32, 0.16);
+}
+
+.artist-canvas-frame::after {
+  content: "";
+  position: absolute;
+  inset: -4.5px;
+  pointer-events: none;
+  border: 4.5px solid var(--brush-color, #1E1B4B);
+  border-radius: inherit;
+  filter: url(#brush-edge);
+  z-index: 20;
+}
+
+/* Organic wet-paint dab swatch */
+.paint-blob {
+  position: relative;
+  border-radius: 56% 44% 60% 40% / 44% 58% 42% 56%;
+  box-shadow:
+    inset -2px -3px 0 rgba(0, 0, 0, 0.18),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.4),
+    0 2px 0 #1E1B4B;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes urgentPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes drawStroke {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes brushSwipe {
+  0% {
+    transform: scaleX(0) rotate(-1.5deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1) rotate(-1deg);
+    opacity: 1;
+  }
+}
+
+@keyframes paintOrbit {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) scale(1.12) rotate(8deg);
+  }
+  66% {
+    transform: translateY(4px) scale(0.95) rotate(-6deg);
+  }
+}
+
+@keyframes brushPaintMotion {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-8deg);
+  }
+  25% {
+    transform: translate(12px, -8px) rotate(6deg);
+  }
+  50% {
+    transform: translate(22px, 2px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(8px, -5px) rotate(8deg);
+  }
+}
+
+@keyframes heroCtaGlow {
+  0%, 100% {
+    box-shadow:
+      0 6px 0 #1E1B4B,
+      0 0 0 0 rgba(255, 90, 95, 0.45),
+      inset 0 3px 0 rgba(255, 255, 255, 0.36);
+  }
+  50% {
+    box-shadow:
+      0 6px 0 #1E1B4B,
+      0 0 0 14px rgba(255, 90, 95, 0),
+      inset 0 3px 0 rgba(255, 255, 255, 0.36);
+  }
+}
+
+@keyframes letterBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(1deg);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.animate-urgent-pulse {
+  animation: urgentPulse 0.9s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 1.8s ease-in-out infinite;
+}
+
+.animate-draw-stroke {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawStroke 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-brush-swipe {
+  transform-origin: left center;
+  animation: brushSwipe 750ms cubic-bezier(0.34, 1.56, 0.64, 1) 250ms both;
+}
+
+.animate-paint-orbit {
+  animation: paintOrbit 4.2s ease-in-out infinite;
+}
+
+.animate-brush-paint {
+  animation: brushPaintMotion 3.2s ease-in-out infinite;
+}
+
+.animate-hero-cta {
+  animation: heroCtaGlow 2.4s ease-in-out infinite;
+}
+
+.animate-letter-bounce {
+  display: inline-block;
+  animation: letterBounce 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-wiggle,
+  .animate-paint-orbit,
+  .animate-brush-paint,
+  .animate-hero-cta,
+  .animate-letter-bounce {
+    animation: none;
+  }
+}
+
+.canvas-touch-lock {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Container-fitted 4:3 stage so mobile easel canvas never pushes buttons off-screen */
+.canvas-fit-stage {
+  container-type: size;
+}
+
+.canvas-fit-4-3 {
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  max-height: 100%;
+  width: min(100cqw, calc(100cqh * 4 / 3));
+  height: min(100cqh, calc(100cqw * 3 / 4));
+}
