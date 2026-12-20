@@ -141,8 +141,8 @@ El proyecto incluye Dockerfiles multi-etapa para ambos servicios y un [`docker-c
 
 ### Arranque en 1 comando
 ```bash
-git clone https://github.com/maycuca/03_sayItWithDrawings.git
-cd 03_sayItWithDrawings
+git clone https://github.com/maycuca/04_sayItWithDrawings.git
+cd 04_sayItWithDrawings
 docker compose up -d --build
 ```
 
